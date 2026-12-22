@@ -1,4 +1,4 @@
-<a href="https://itsn3m3515.github.io/"><img src="header.svg" width="560" alt="Pablo Tamayo. Infrastructure, DevOps, Security. Measured wake times of my servers: Ark 9 s, Powerstation 42 s, Atlas 46 s."></a>
+<a href="https://itsn3m3515.github.io/"><img src="header.svg" width="720" alt="Pablo Tamayo. Infrastructure, DevOps, Security. A command from a laptop wakes three sleeping servers: Ark in 9 s, Powerstation in 42 s, Atlas in 46 s."></a>
 
 I study Ingeniería Informática at Universidad de La Sabana and run a home lab of servers that sleep until somebody needs them.
 

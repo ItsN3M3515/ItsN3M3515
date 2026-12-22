@@ -1,43 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 372" role="img" aria-labelledby="t">
-  <title id="t">Pablo Tamayo. Infrastructure, DevOps, Security. Measured wake times: Ark 9 s, Powerstation 42 s, Atlas 46 s.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" role="img" aria-labelledby="t">
+  <title id="t">Pablo Tamayo. Infrastructure, DevOps, Security. A command from a laptop wakes three sleeping servers: Ark in 9 s, Powerstation in 42 s, Atlas in 46 s.</title>
   <style>
-    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #ececec; }
-    .h { font-size: 50px; font-weight: 700; } .role { font-size: 27px; fill: #a3a3a3; }
-    .name { font-size: 25px; font-weight: 600; } .dim { font-size: 21px; fill: #a3a3a3; }
-    .time { font-size: 27px; font-weight: 600; text-anchor: end; }
-    .box, .line, .off { fill: none; stroke: #ececec; stroke-width: 2; stroke-linecap: round; }
-    .on { fill: #3fb950; stroke: #3fb950; stroke-width: 2; }
-    .track { stroke: #383838; stroke-width: 2; } .span { stroke: #ececec; stroke-width: 8; stroke-dasharray: 1; }
-    .mark { stroke: #3fb950; stroke-width: 4; stroke-linecap: round; }
+    svg { fill: none; stroke: #ececec; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #ececec; stroke: none; }
+    .h { font-size: 48px; font-weight: 700; } .role { font-size: 25px; fill: #a3a3a3; }
+    .name, .time { font-size: 21px; text-anchor: middle; } .name { font-weight: 600; } .time { font-size: 19px; fill: #a3a3a3; }
+    .led { fill: #3fb950; stroke: #3fb950; } .cable { stroke: #4a4a4a; } .packet { stroke-width: 6; opacity: 0; }
+    .zs { opacity: 0; stroke: #a3a3a3; } .fan { transform-origin: 80px 34px; }
     @media (prefers-reduced-motion: no-preference) {
-      .span { animation: wake var(--d) .8s linear both; }
-      .on, .mark, .time { animation: show .2s calc(var(--d) + .8s) both; }
+      @keyframes ark-on { 0%, 24.86% { opacity: .38; } 27.36%, 90.62% { opacity: 1; } 95.00%, 100% { opacity: .38; } }
+      @keyframes ark-lit { 0%, 24.86% { opacity: 0; } 26.11%, 90.62% { opacity: 1; } 93.12%, 100% { opacity: 0; } }
+      @keyframes ark-off { 0%, 22.99% { opacity: 1; } 24.86%, 93.75% { opacity: 0; } 97.50%, 100% { opacity: 1; } }
+      .ark .body { animation: ark-on 16s infinite; } .ark .led, .ark .time { animation: ark-lit 16s infinite; } .ark .zs { animation: ark-off 16s infinite; }
+      @keyframes tower-on { 0%, 47.28% { opacity: .38; } 49.78%, 90.62% { opacity: 1; } 95.00%, 100% { opacity: .38; } }
+      @keyframes tower-lit { 0%, 47.28% { opacity: 0; } 48.53%, 90.62% { opacity: 1; } 93.12%, 100% { opacity: 0; } }
+      @keyframes tower-off { 0%, 45.41% { opacity: 1; } 47.28%, 93.75% { opacity: 0; } 97.50%, 100% { opacity: 1; } }
+      .tower .body { animation: tower-on 16s infinite; } .tower .led, .tower .time { animation: tower-lit 16s infinite; } .tower .zs { animation: tower-off 16s infinite; }
+      @keyframes atlas-on { 0%, 50.00% { opacity: .38; } 52.50%, 90.62% { opacity: 1; } 95.00%, 100% { opacity: .38; } }
+      @keyframes atlas-lit { 0%, 50.00% { opacity: 0; } 51.25%, 90.62% { opacity: 1; } 93.12%, 100% { opacity: 0; } }
+      @keyframes atlas-off { 0%, 48.12% { opacity: 1; } 50.00%, 93.75% { opacity: 0; } 97.50%, 100% { opacity: 1; } }
+      .atlas .body { animation: atlas-on 16s infinite; } .atlas .led, .atlas .time { animation: atlas-lit 16s infinite; } .atlas .zs { animation: atlas-off 16s infinite; }
+      @keyframes command { 0%, 6.25% { transform: none; opacity: 0; } 6.88% { opacity: 1; } 12.50% { transform: translateX(134px); opacity: 1; } 13.12%, 100% { transform: translateX(134px); opacity: 0; } }
+      @keyframes magic { 0%, 13.75% { transform: none; opacity: 0; } 14.37% { opacity: 1; } 18.75% { transform: translateX(var(--x)); opacity: 1; } 19.38%, 100% { transform: translateX(var(--x)); opacity: 0; } }
+      @keyframes prompt { 0%, 2.50% { opacity: 0; } 3.75%, 90.62% { opacity: 1; } 93.75%, 100% { opacity: 0; } }
+      @keyframes drift { 0% { transform: translate(0, 8px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(30px, -42px); opacity: 0; } }
+      @keyframes turn { 0%, 47.28% { transform: none; } 90.62%, 100% { transform: rotate(2160deg); } }
+      .z { animation: drift 3.6s linear infinite; } .fan { animation: turn 16s cubic-bezier(.4, 0, .5, 1) infinite; }
+      .command { animation: command 16s linear infinite; } .magic { animation: magic 16s linear infinite; } .prompt { animation: prompt 16s infinite; }
     }
-    @keyframes wake { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-    @keyframes show { from { opacity: 0; } to { opacity: 1; } }
   </style>
-  <rect width="640" height="372" rx="12" fill="#0e0e0e"/>
-  <text x="28" y="72" class="h">Pablo Tamayo</text>
-  <text x="30" y="112" class="role">Infrastructure, DevOps, Security</text>
-  <g style="--d:0.78s">
-    <rect class="box" x="30" y="158" width="92" height="42" rx="7"/><path class="line" d="M44 179h22"/>
-    <circle class="off" cx="104" cy="179" r="6"/><circle class="on" cx="104" cy="179" r="6"/>
-    <text x="142" y="175" class="name">Ark</text><text x="142" y="200" class="dim">from suspend</text>
-    <path class="track" d="M336 179h180"/><path class="span" pathLength="1" d="M336 179h35.2"/><path class="mark" d="M371.2 165v28"/>
-    <text x="610" y="188" class="time">9 s</text>
+  <rect width="720" height="350" rx="12" fill="#0e0e0e" stroke="none"/>
+  <text x="28" y="66" class="h">Pablo Tamayo</text>
+  <text x="30" y="102" class="role">Infrastructure, DevOps, Security</text>
+  <path class="cable" d="M18 270h684"/>
+  <g transform="translate(6 170)"><rect x="32" y="12" width="96" height="72" rx="6"/><path d="M18 88h124l-8 10H26z"/><path class="prompt" d="M46 34l8 7-8 7M62 49h14"/></g>
+  <text x="86" y="304" class="name">Laptop</text>
+  <g transform="translate(140 175)"><rect x="35" y="35" width="90" height="52" rx="5"/><path d="M47 35v-8M60 35v-8M73 35v-8M86 35v-8M99 35v-8M112 35v-8M47 87v8M60 87v8M73 87v8M86 87v8M99 87v8M112 87v8"/><rect x="45" y="45" width="34" height="32" rx="2"/><path d="M93 46h20v7H93v7h20v7H93"/><circle class="led" cx="112" cy="77" r="3"/></g>
+  <text x="220" y="304" class="name">Spark</text>
+  <g class="ark">
+    <g class="body" transform="translate(272 170)"><rect x="14" y="67" width="132" height="24" rx="5"/><path d="M14 77h132M28 91v7M132 91v7"/><path d="M24 81h12v6H24z"/><circle class="led" cx="130" cy="84" r="4"/></g>
+    <g class="zs"><path class="z" style="animation-delay:0.0s" d="M370 204h11l-11 12h11"/><path class="z" style="animation-delay:-1.8s" d="M370 204h11l-11 12h11"/></g>
+    <text x="352" y="304" class="name">Ark</text><text x="352" y="331" class="time">awake in 9 s</text>
   </g>
-  <g style="--d:3.65s">
-    <rect class="box" x="30" y="226" width="92" height="42" rx="7"/><path class="line" d="M44 247h22"/>
-    <circle class="off" cx="104" cy="247" r="6"/><circle class="on" cx="104" cy="247" r="6"/>
-    <text x="142" y="243" class="name">Powerstation</text><text x="142" y="268" class="dim">from off</text>
-    <path class="track" d="M336 247h180"/><path class="span" pathLength="1" d="M336 247h164.3"/><path class="mark" d="M500.3 233v28"/>
-    <text x="610" y="256" class="time">42 s</text>
+  <g class="tower">
+    <g class="body" transform="translate(414 170)"><rect x="46" y="-2" width="68" height="100" rx="5"/><circle cx="80" cy="34" r="21"/><g class="fan"><path d="M80 34q-3-11 5-15M80 34q11-3 15 5M80 34q3 11-5 15M80 34q-11 3-15-5"/></g><circle cx="80" cy="34" r="3"/><path d="M58 72h40M58 82h20"/><circle class="led" cx="99" cy="86" r="4"/></g>
+    <g class="zs"><path class="z" style="animation-delay:0.0s" d="M502 134h11l-11 12h11"/><path class="z" style="animation-delay:-1.8s" d="M502 134h11l-11 12h11"/></g>
+    <text x="494" y="304" class="name">Powerstation</text><text x="494" y="331" class="time">awake in 42 s</text>
   </g>
-  <g style="--d:4.0s">
-    <rect class="box" x="30" y="294" width="92" height="42" rx="7"/><path class="line" d="M44 315h22"/>
-    <circle class="off" cx="104" cy="315" r="6"/><circle class="on" cx="104" cy="315" r="6"/>
-    <text x="142" y="311" class="name">Atlas</text><text x="142" y="336" class="dim">from off</text>
-    <path class="track" d="M336 315h180"/><path class="span" pathLength="1" d="M336 315h180.0"/><path class="mark" d="M516.0 301v28"/>
-    <text x="610" y="324" class="time">46 s</text>
+  <g class="atlas">
+    <g class="body" transform="translate(560 170)"><rect x="32" y="12" width="96" height="70" rx="6"/><path d="M18 88h124l-8 10H26z"/><rect x="46" y="30" width="30" height="34" rx="3"/><rect x="84" y="30" width="30" height="34" rx="3"/><circle class="led" cx="80" cy="93" r="3"/></g>
+    <g class="zs"><path class="z" style="animation-delay:0.0s" d="M658 148h11l-11 12h11"/><path class="z" style="animation-delay:-1.8s" d="M658 148h11l-11 12h11"/></g>
+    <text x="640" y="304" class="name">Atlas</text><text x="640" y="331" class="time">awake in 46 s</text>
   </g>
+  <path class="packet command" d="M80 270h12"/>
+  <path class="packet magic" style="--x:132px" d="M214 270h12"/><path class="packet magic" style="--x:274px" d="M214 270h12"/><path class="packet magic" style="--x:420px" d="M214 270h12"/>
 </svg>
