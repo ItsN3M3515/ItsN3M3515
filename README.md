@@ -2,7 +2,7 @@
 
 I study Ingeniería Informática at Universidad de La Sabana and run a home lab of servers that sleep until somebody needs them.
 
-<a href="https://itsn3m3515.github.io/"><img src="icons/portfolio.svg" height="36" alt="Portfolio"></a> <a href="https://www.linkedin.com/in/pablo-tamayo-32225a231/"><img src="icons/linkedin.svg" height="36" alt="LinkedIn"></a> <a href="mailto:pablo.tamayo67@gmail.com"><img src="icons/email.svg" height="36" alt="Email"></a>
+<a href="https://itsn3m3515.github.io/"><img src="icons/contact-portfolio.svg" height="36" alt="Portfolio"></a> <a href="https://www.linkedin.com/in/pablo-tamayo-32225a231/"><img src="icons/contact-linkedin.svg" height="36" alt="LinkedIn"></a> <a href="mailto:pablo.tamayo67@gmail.com"><img src="icons/contact-email.svg" height="36" alt="Email"></a>
 
 ## Projects
 
